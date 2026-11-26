@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#1d1828" />
+    <meta
+      name="description"
+      content="Ladička — hudební dobrodružství. Šum ukradl písničky a městečko zešedlo. Poslouchej, opakuj a hraj melodie na klavír."
+    />
+    <title>Ladička</title>
+    <script type="module" crossorigin src="./assets/index-BLEoCPBU.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DcTS9cjh.css">
+  </head>
+  <body>
+    <div id="game"></div>
+    <div id="fade"></div>
+
+    <div id="hud" hidden>
+      <div class="hud-left">
+        <div class="place"></div>
+        <div class="meter" title="Barvy"><i></i></div>
+      </div>
+      <div class="hud-right">
+        <button class="nb-btn" title="Notový sešit (N)">📖</button>
+        <button class="mute-btn" title="Zvuk">♪</button>
+        <button class="menu-btn" title="Menu (Esc)">☰</button>
+      </div>
+    </div>
+
+    <div id="prompt" hidden>
+      <span class="ptext"></span>
+      <span class="dots"></span>
+    </div>
+
+    <div id="piano" hidden>
+      <div class="keys"></div>
+    </div>
+
+    <div id="dialog" hidden>
+      <div class="who"></div>
+      <div class="text"></div>
+      <div class="more">▼</div>
+    </div>
+
+    <div id="toast"></div>
+
+    <section id="notebook" class="overlay" hidden>
+      <div class="book">
+        <h2 class="nb-title"></h2>
+        <div class="spells"></div>
+        <p class="nb-tip"></p>
+        <button class="nb-close"></button>
+      </div>
+    </section>
+
+    <section id="menu" class="overlay" hidden>
+      <div class="panel">
+        <h2 class="menu-title"></h2>
+        <button class="resume big"></button>
+        <button class="sound"></button>
+        <button class="midi-btn2"></button>
+        <label class="check"><input type="checkbox" class="midi-sound2" /> <span></span></label>
+        <p class="midi-status2"></p>
+        <button class="to-title"></button>
+        <p class="menu-controls"></p>
+      </div>
+    </section>
+
+    <section id="title" class="screen">
+      <canvas class="title-art"></canvas>
+      <div class="title-inner">
+        <div class="logo-notes"><i>♪</i><i>♫</i><i>♪</i></div>
+        <h1 class="logo"></h1>
+        <p class="tagline"></p>
+        <div class="menu-main">
+          <button class="continue big"></button>
+          <button class="new big"></button>
+        </div>
+        <form class="new-form" hidden>
+          <label class="name-label"></label>
+          <input class="hero-name" maxlength="16" autocomplete="off" />
+          <p class="diff-label"></p>
+          <div class="diffs"></div>
+          <div class="row">
+            <button type="button" class="back"></button>
+            <button type="submit" class="start big"></button>
+          </div>
+        </form>
+        <div class="midi-box">
+          <button class="midi-btn"></button>
+          <label class="check"><input type="checkbox" class="midi-sound" /> <span></span></label>
+          <p class="midi-status"></p>
+        </div>
+        <p class="controls"></p>
+      </div>
+    </section>
+
+    <section id="ending" class="screen" hidden>
+      <canvas class="title-art end-art"></canvas>
+      <div class="end-inner">
+        <h2 class="end-title"></h2>
+        <p class="end-text"></p>
+        <p class="end-song"></p>
+        <p class="end-stats"></p>
+        <p class="end-credits"></p>
+        <button class="end-menu big"></button>
+      </div>
+    </section>
+
+  </body>
+</html>
