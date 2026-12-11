@@ -12,11 +12,18 @@ export class Keyboard {
   onNote: (note: Note) => void = () => {};
   onCommand: (cmd: Command) => void = () => {};
   onAny: () => void = () => {};
+  /** Či hra práve zachytáva klávesy. Inak (úvod, menu, koniec) ostanú Tab, Enter a medzerník
+   * prehliadaču, aby sa dalo ovládať tlačidlá klávesnicou; prejde len Esc/P (menu). */
+  captures: () => boolean = () => true;
 
   constructor() {
     window.addEventListener('keydown', (e) => {
       if ((e.target as HTMLElement | null)?.tagName === 'INPUT') return;
       this.onAny();
+      if (!this.captures()) {
+        if (!e.repeat && (e.code === 'Escape' || e.code === 'KeyP')) this.onCommand('menu');
+        return;
+      }
       if (e.repeat) {
         if (e.code.startsWith('Arrow')) e.preventDefault();
         return;

@@ -73,6 +73,7 @@ class Game {
     this.keyboard.onAny = () => this.audio.unlock();
     this.keyboard.onNote = (n) => this.note(n, false);
     this.keyboard.onCommand = (c) => this.command(c);
+    this.keyboard.captures = () => this.state === 'play' && !this.menuOpen;
     this.midi.onNote = (n) => this.note(n, true);
     window.addEventListener('resize', () => this.renderer.layout());
     window.addEventListener('pointerdown', () => this.audio.unlock());
@@ -359,7 +360,10 @@ class Game {
   private toggleMenu(open = !this.menuOpen): void {
     this.menuOpen = open;
     $('#menu').hidden = !open;
-    if (open) this.persist();
+    if (open) {
+      this.persist();
+      $('.resume').focus();
+    } else if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
   }
 
   private toggleMute(): void {
