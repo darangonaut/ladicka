@@ -8,6 +8,8 @@ email="$(git config user.email)"
 name="$(git config user.name)"
 revision="$(git rev-parse --short HEAD)"
 
+# Rovnaké kontroly ako CI (.github/workflows/ci.yml); pri chybe `set -e` nasadenie zastaví.
+npm run check
 npm run build
 # Súbory predošlých nasadení zostanú: otvorená stará stránka si ešte môže dotiahnuť svoje
 # súbory (napr. mapu), kým sa obnoví — inak by ostala čierna.
